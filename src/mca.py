@@ -29,9 +29,9 @@ def process_df(DF, cols, ncols):
 
 def dummy(DF, cols=None):
 	"""Dummy code select columns of a DataFrame."""
-	dummies = (get_dummies(DF[col]) for col in 
-		(DF.columns if cols is None else cols))
-	return concat(dummies, axis=1, keys=DF.columns)
+	cols = DF.columns if cols is None else cols
+	dummies = (get_dummies(DF[col]) for col in cols)
+	return concat(dummies, axis=1, keys=cols)
 
 
 def _mul(*args):
