@@ -13,7 +13,7 @@ from numpy.testing import assert_allclose
 from numpy import array, sign
 from numpy.random import randint
 from pandas import read_table, DataFrame
-from mca import MCA
+from mca import MCA, dummy
 
 
 class TestMca(TestCase):
@@ -175,6 +175,20 @@ class TestMca(TestCase):
 		true_fs_col_sup = [[-0.0596, -0.1991, -0.4695, -0.4008],
 						   [0.2318, 0.2082, -0.2976, -0.4740]]
 		assert_allclose(mca_df.fs_c_sup(supp).T, true_fs_col_sup, atol=1e-3)
+
+	def test_cols_subset(self):
+		# only the listed columns are dummy coded, under their own names
+		df = DataFrame({'w': list('abab'), 'x': list('aabb'),
+						'y': list('abba'), 'z': list('abcd')})
+		coded = dummy(df, cols=['y', 'z'])
+		self.assertEqual(coded.columns.tolist(),
+			[('y', 'a'), ('y', 'b'),
+			 ('z', 'a'), ('z', 'b'), ('z', 'c'), ('z', 'd')])
+
+		mca_cols = MCA(df, cols=['y', 'z'])
+		self.assertEqual((mca_cols.K, mca_cols.J), (2, 6))
+		mca_ind = MCA(dummy(df[['y', 'z']]), ncols=2)
+		assert_allclose(mca_cols.s, mca_ind.s, atol=1e-12)
 
 	def test_invalid_inputs(self):
 		df = read_table('data/burgundies.csv', skiprows=1, sep=',')
