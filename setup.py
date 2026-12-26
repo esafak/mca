@@ -19,7 +19,7 @@ test_requirements = [
 
 setup(
     name='mca',
-    version='1.0.4',
+    version='1.0.5.post1',
     description='Multiple correspondence analysis with pandas',
     long_description=readme + '\n\n' + history,
     long_description_content_type='text/x-rst',
