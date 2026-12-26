@@ -1,0 +1,19 @@
+setup.py
+  s_086341866f4b4c::t_bce468186b6ab4 22
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "6aac0ddd77552c8bb46d19c598f620ec45c78854",
+  "prompts": {},
+  "sessions": {
+    "s_086341866f4b4c": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_d4f3f6611ffeEhTQTRStCdPVxP",
+        "model": "hy4-flash"
+      },
+      "human_author": "Emre Şafak <3928300+esafak@users.noreply.github.com>"
+    }
+  }
+}
